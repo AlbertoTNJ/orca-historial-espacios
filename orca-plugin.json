@@ -1,0 +1,36 @@
+{
+  "manifestVersion": 2,
+  "id": "historial-espacios",
+  "name": "Session History by Workspace",
+  "version": "0.1.0",
+  "description": "Agent conversation history grouped by Orca workspace and nested by parent workspace, with search and resume. Spanish and English UI. macOS.",
+  "author": {
+    "name": "AlbertoTNJ",
+    "url": "https://github.com/AlbertoTNJ"
+  },
+  "repository": "https://github.com/AlbertoTNJ/orca-historial-espacios",
+  "license": "MIT",
+  "engines": {
+    "orca": ">=1.4.312"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "historial-espacios",
+        "title": "Workspace History",
+        "icon": "book",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ]
+  },
+  "capabilities": [
+    { "kind": "history:read" },
+    { "kind": "workspace:read" },
+    { "kind": "workspace:write" },
+    { "kind": "agent:launch" }
+  ]
+}
